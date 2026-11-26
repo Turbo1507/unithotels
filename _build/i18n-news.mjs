@@ -11,7 +11,7 @@ export const MORE = {
     st: [`units across 4 ${U} projects`, 'units under our management', 'years in Bali'],
     nw_tag: 'Coming soon', nw_meta: 'News, November 2026',
     nw_t: 'unit.now: Bali real estate in one place',
-    nw_p: `We are building the ${U} platform for renting and selling villas and apartments. Every property will show market occupancy and nightly rates, so you can compare returns before you buy. Properties managed by ${U} will be the first to appear`,
+    nw_p: `We are building the ${U} platform for renting and selling villas and apartments. Each listing will include market occupancy and nightly rates to help you compare properties. UNIT-managed properties will be the first to appear`,
     nw_cta: 'Learn about the launch'
   },
   ru: {

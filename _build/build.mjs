@@ -17,7 +17,7 @@ const OG_W = 1200, OG_H = 630; // размер hero.jpg для превью сс
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = (process.argv[2] || 'https://turbo1507.github.io/unithotels/').replace(/\/?$/, '/');
 const TITLE = 'UNIT. Hotels & Management: hotel and villa management in Bali';
-const DESC = 'Professional hospitality management and premium service in Bali. Operations, revenue management, distribution and 24/7 guest service for your property.';
+const DESC = 'We manage the day-to-day operations of hotels, villas and apartments in Bali, from staffing and guest services to pricing and owner reporting.';
 const V = Date.now().toString(36);
 const url = l => SITE + (l === 'en' ? '' : l + '/');
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

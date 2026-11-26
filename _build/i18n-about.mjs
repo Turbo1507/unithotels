@@ -5,11 +5,11 @@ export const AB_N = ['77', '216', '10+'];
 
 export const ABOUT = {
   en: {
-    ab_h2: `Property management company ${M}`,
-    ab_p: 'We run villas and apartments as a business: team, pricing and sales, costs and owner reports. Over 10 years in Bali',
+    ab_h2: 'Property management built around performance',
+    ab_p: 'We manage villas and apartments as businesses, overseeing operations, pricing, distribution, expenses and reporting. Our team has more than 10 years of experience in Bali',
     ab_n: ['units under our management', `units across 4 ${U} projects`, 'years building and managing property in Bali'],
-    ab_t: 'A property is a business',
-    ab_c: 'We look at income, not just bookings: occupancy, nightly rate, costs and a report for the owner'
+    ab_t: 'Your property, managed with care',
+    ab_c: 'We track occupancy, nightly rates and operating costs, then share clear performance reports with owners'
   },
   ru: {
     ab_h2: `Управляющая компания ${M}`,
