@@ -19,6 +19,7 @@ const SITE = (process.argv[2] || 'https://turbo1507.github.io/unithotels/').repl
 const TITLE = 'UNIT. Hotels & Management: hotel and villa management in Bali';
 const DESC = 'We manage the day-to-day operations of hotels, villas and apartments in Bali, from staffing and guest services to pricing and owner reporting.';
 const V = Date.now().toString(36);
+const DAY = new Date().toISOString().slice(0, 10); // lastmod в карте сайта
 const url = l => SITE + (l === 'en' ? '' : l + '/');
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/ /g, ' ');
@@ -60,7 +61,7 @@ ${LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).join
 <meta property="og:locale" content="${LOCALE[l]}">
 ${LANGS.filter(x => x !== l).map(x => `<meta property="og:locale:alternate" content="${LOCALE[x]}">`).join('\n')}
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSite', name: "UNIT. Hotels & Management", url: SITE, inLanguage: LANGS }, { '@type': 'Organization', name: 'UNIT. Hotels & Management', url: SITE, parentOrganization: { '@type': 'Organization', name: 'UNIT.', url: 'https://unitdeveloper.com' }, areaServed: 'Bali, Indonesia', contactPoint: { '@type': 'ContactPoint', telephone: '+62 813 3917 731', contactType: 'customer service', availableLanguage: ['en', 'ru', 'id'] } }] }).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSite', name: "UNIT. Hotels & Management", url: SITE, inLanguage: LANGS }, { '@type': 'Organization', name: 'UNIT. Hotels & Management', url: SITE, parentOrganization: { '@type': 'Organization', name: 'UNIT.', url: 'https://unitdeveloper.com' }, areaServed: 'Bali, Indonesia', contactPoint: { '@type': 'ContactPoint', telephone: '+62 813 3917 731', contactType: 'customer service', availableLanguage: ['en', 'ru', 'id'] }, makesOffer: ['s1_t', 's2_t', 's3_t', 's4_t'].map(k => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: plain(T[l][k]), areaServed: 'Bali, Indonesia' } })) }] }).replace(/</g, '\\u003c')}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230433ff%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preload" href="${R}assets/fonts/hn-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${R}assets/fonts/hn-roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -191,11 +192,29 @@ for (const l of LANGS) {
 }
 const sm = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${LANGS.map(l => `  <url><loc>${url(l)}</loc>${LANGS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${url(x)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${url('en')}"/></url>`).join('\n')}
+${LANGS.map(l => `  <url><loc>${url(l)}</loc><lastmod>${DAY}</lastmod>${LANGS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${url(x)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${url('en')}"/></url>`).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sm);
 fs.writeFileSync(path.join(ROOT, 'assets', 'redir.js'), REDIR + '\n');
+// карта сайта для ИИ-поиска, только на домене
+const LLMS = `# UNIT. Hotels & Management
+
+> Hotel and villa management company in Bali: operations, revenue management, marketing and distribution, 24/7 guest service.
+
+- 77 units under management
+- 216 units across 4 UNIT. projects
+- 10+ years building and managing property in Bali
+- Contact: WhatsApp +62 813 3917 731
+
+## Pages
+${LANGS.map(l => `- [${l === 'en' ? 'English' : NATIVE[l]}](${url(l)})`).join('\n')}
+
+## Related
+- [UNIT. developer](https://unitdeveloper.com/)
+- [UNIT. SPACE CITY](https://unitspace.city/)
+`;
+if (INDEX) fs.writeFileSync(path.join(ROOT, 'llms.txt'), LLMS);
 if (INDEX) fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n');
 else if (fs.existsSync(path.join(ROOT, 'robots.txt'))) fs.rmSync(path.join(ROOT, 'robots.txt'));
 console.log('build:', LANGS.join(' '), SITE);
